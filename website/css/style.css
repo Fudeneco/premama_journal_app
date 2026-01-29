@@ -372,7 +372,46 @@ header nav a:hover {
     text-align: center;
     font-size: 2rem;
     color: #FC4A7F;
+    margin-bottom: 1rem;
+}
+
+.screenshots-lead {
+    text-align: center;
+    color: #666;
+    font-size: 1.1rem;
+    line-height: 1.8;
     margin-bottom: 2rem;
+    max-width: 560px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.screenshot-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.screenshot-item {
+    margin: 0;
+}
+
+.screenshot-img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border: 1px solid #eee;
+}
+
+.screenshot-caption {
+    font-size: 0.85rem;
+    color: #666;
+    text-align: center;
+    margin-top: 0.5rem;
+    line-height: 1.4;
 }
 
 .note {
@@ -541,6 +580,11 @@ footer nav a:hover {
     
     .steps {
         grid-template-columns: 1fr;
+    }
+    
+    .screenshot-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
     }
     
     header nav ul {

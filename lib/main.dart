@@ -41,6 +41,7 @@ class PregnancyFoodJournalApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      debugShowCheckedModeBanner: false, // スクショ・リリース用にDEBUG帯を非表示
       title: 'プレママごはん日記',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.pink),

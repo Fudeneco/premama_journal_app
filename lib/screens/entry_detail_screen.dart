@@ -209,6 +209,9 @@ class _EntryDetailScreenState extends State<EntryDetailScreen> with SingleTicker
       _isEditingHealthStatus = false; // 保存後は編集モードをオフ
     });
 
+    // キーボードを閉じる
+    FocusScope.of(context).unfocus();
+
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(content: Text('体調メモを保存しました')),
     );
@@ -1404,6 +1407,16 @@ class _AddEntryScreenState extends State<AddEntryScreen> {
         'シリアル': ['炭水化物', '糖質'],
         'グラノーラ': ['炭水化物', '糖質'],
 
+        // コーヒー・飲み物系（乳製品を含むもの）
+        'カフェオレ': ['乳製品'],
+        'カフェ・オレ': ['乳製品'],
+        'カプチーノ': ['乳製品'],
+        'カプチノ': ['乳製品'],
+        'ラテ': ['乳製品'],
+        'カフェラテ': ['乳製品'],
+        'ミルクコーヒー': ['乳製品'],
+        'コーヒー牛乳': ['乳製品'],
+
         // その他のメニュー
         'BLTサンド': ['炭水化物', '肉', '野菜'],
         'あじ': ['魚'],
@@ -1635,7 +1648,13 @@ class _AddEntryScreenState extends State<AddEntryScreen> {
             item.contains('チーズ') || item.contains('ヨーグルト') ||
             item.contains('バター') || item.contains('生クリーム') ||
             item.contains('アイス') || item.contains('アイスクリーム') ||
-            item.contains('cheese') || item.contains('milk')) {
+            item.contains('cheese') || item.contains('milk') ||
+            item.contains('カフェオレ') || item.contains('カフェ・オレ') ||
+            item.contains('カプチーノ') || item.contains('カプチノ') ||
+            item.contains('ラテ') || item.contains('カフェラテ') ||
+            item.contains('ミルクコーヒー') || item.contains('コーヒー牛乳') ||
+            item.contains('オレ') || item.contains('cafe au lait') ||
+            item.contains('cappuccino') || item.contains('latte')) {
           tags.add('乳製品');
         }
 
